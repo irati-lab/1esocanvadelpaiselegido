@@ -1,18 +1,17 @@
 <!DOCTYPE html>
-<html lang="es">
+<html lang="es" class="scroll-smooth">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Proyecto Valores Éticos: Un País Real</title>
     <script src="https://cdn.tailwindcss.com"></script>
-    <link href="https://fonts.googleapis.com/css2?family=Amatic+SC:wght@700&family=Caveat:wght@600;700&family=Nunito:wght@400;600;800&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Amatic+SC:wght@700&family=Caveat:wght@400;600;700&family=Nunito:wght@400;600;800&display=swap" rel="stylesheet">
     <style>
         body {
-            /* Color de fondo estilo océano claro con un patrón sutil de puntos para dar textura de cuaderno */
             background-color: #e0f2fe; 
             background-image: radial-gradient(#bae6fd 20%, transparent 20%), radial-gradient(#bae6fd 20%, transparent 20%);
-            background-size: 20px 20px;
-            background-position: 0 0, 10px 10px;
+            background-size: 24px 24px;
+            background-position: 0 0, 12px 12px;
             font-family: 'Nunito', sans-serif;
             overflow-x: hidden;
         }
@@ -25,229 +24,387 @@
             font-family: 'Amatic SC', cursive;
         }
 
-        /* Efecto de recortes de papel */
+        /* Efectos de Papel Base */
         .paper {
             background-color: #fff;
-            box-shadow: 3px 4px 10px rgba(0,0,0,0.15);
+            box-shadow: 4px 6px 15px rgba(0,0,0,0.1);
             position: relative;
         }
 
-        /* Efecto de cinta adhesiva (washi tape) */
-        .tape {
-            position: absolute;
-            background-color: rgba(255, 255, 255, 0.6);
-            box-shadow: 0 1px 3px rgba(0,0,0,0.2);
-            backdrop-filter: blur(2px);
-            height: 25px;
-            width: 100px;
-            top: -10px;
-            left: 50%;
-            transform: translateX(-50%) rotate(-2deg);
-            z-index: 10;
-        }
-        
-        .tape-corner {
-            top: -10px;
-            left: -15px;
-            transform: rotate(-45deg);
-            width: 80px;
+        /* Papel de Cuaderno para la Rúbrica */
+        .notebook-paper {
+            background-color: #fdfdfd;
+            background-image: 
+                linear-gradient(90deg, transparent 79px, #fb7185 79px, #fb7185 81px, transparent 81px),
+                linear-gradient(#e2e8f0 .1em, transparent .1em);
+            background-size: 100% 2em;
+            box-shadow: 5px 8px 20px rgba(0,0,0,0.15);
+            line-height: 2em;
         }
 
-        /* Colores de mapa político para los fondos de los recortes */
+        /* Cinta Adhesiva (Washi Tape) */
+        .tape {
+            position: absolute;
+            background-color: rgba(255, 255, 255, 0.4);
+            box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+            backdrop-filter: blur(4px);
+            height: 30px;
+            width: 120px;
+            z-index: 10;
+        }
+        .tape-center { top: -15px; left: 50%; transform: translateX(-50%) rotate(-2deg); }
+        .tape-corner-tl { top: -10px; left: -20px; transform: rotate(-45deg); width: 90px; }
+        .tape-corner-tr { top: -10px; right: -20px; transform: rotate(45deg); width: 90px; }
+        
+        /* Cintas de colores */
+        .tape-blue { background-color: rgba(186, 230, 253, 0.6); border-left: 2px dashed #0284c7; }
+        .tape-pink { background-color: rgba(254, 205, 211, 0.6); }
+
+        /* Colores Scrapbook */
         .bg-map-yellow { background-color: #fef08a; }
         .bg-map-green { background-color: #bbf7d0; }
         .bg-map-pink { background-color: #fecdd3; }
         .bg-map-orange { background-color: #fed7aa; }
 
-        /* Estilo Polaroid para las fotos */
+        /* Fotos Polaroid (con interacción) */
         .polaroid {
             background: white;
-            padding: 10px 10px 35px 10px;
-            box-shadow: 0 4px 8px rgba(0,0,0,0.2);
-            transition: transform 0.3s;
+            padding: 12px 12px 40px 12px;
+            box-shadow: 0 8px 16px rgba(0,0,0,0.15);
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            cursor: pointer;
         }
         .polaroid:hover {
-            transform: scale(1.05) rotate(0deg) !important;
-            z-index: 20;
+            transform: scale(1.08) rotate(0deg) translateY(-10px) !important;
+            box-shadow: 0 15px 25px rgba(0,0,0,0.25);
+            z-index: 30;
         }
         .polaroid img {
             width: 100%;
-            height: 180px;
+            height: 200px;
             object-fit: cover;
-            border: 1px solid #ddd;
+            border: 1px solid #e5e7eb;
+            transition: filter 0.3s;
+        }
+        .polaroid:hover img {
+            filter: brightness(1.1) contrast(1.05);
         }
 
         /* Chincheta */
         .pin {
             position: absolute;
-            top: 10px;
+            top: 15px;
             left: 50%;
             transform: translateX(-50%);
-            width: 16px;
-            height: 16px;
+            width: 20px;
+            height: 20px;
             background-color: #ef4444;
             border-radius: 50%;
-            box-shadow: inset -2px -2px 4px rgba(0,0,0,0.5), 2px 2px 5px rgba(0,0,0,0.3);
+            box-shadow: inset -3px -3px 6px rgba(0,0,0,0.4), 3px 3px 6px rgba(0,0,0,0.3);
             z-index: 20;
         }
         .pin::after {
             content: '';
             position: absolute;
-            top: 4px;
-            left: 4px;
-            width: 4px;
-            height: 4px;
-            background-color: rgba(255,255,255,0.6);
+            top: 5px;
+            left: 5px;
+            width: 6px;
+            height: 6px;
+            background-color: rgba(255,255,255,0.8);
             border-radius: 50%;
+        }
+
+        /* Animaciones JS (Scroll Reveal) */
+        .reveal {
+            opacity: 0;
+            transform: translateY(40px);
+            transition: all 0.8s cubic-bezier(0.5, 0, 0, 1);
+        }
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Nav flotante estilo etiquetas */
+        .floating-nav {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            z-index: 50;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+        .nav-tag {
+            background: #fff;
+            padding: 8px 16px;
+            border-radius: 4px;
+            box-shadow: 2px 2px 8px rgba(0,0,0,0.15);
+            font-family: 'Caveat', cursive;
+            font-size: 1.2rem;
+            text-decoration: none;
+            color: #1e3a8a;
+            transform: rotate(2deg);
+            transition: transform 0.2s;
+            border-left: 4px solid #facc15;
+        }
+        .nav-tag:hover {
+            transform: rotate(0deg) scale(1.05);
+            background: #fef08a;
         }
     </style>
 </head>
-<body class="min-h-screen p-4 md:p-8 text-gray-800 relative">
+<body class="text-gray-800">
 
-    <div class="max-w-6xl mx-auto space-y-12">
+    <!-- Navegación Flotante -->
+    <nav class="floating-nav hidden md:flex">
+        <a href="#inicio" class="nav-tag">📌 Inicio</a>
+        <a href="#urgente" class="nav-tag border-l-red-500">⚠️ Paso 1</a>
+        <a href="#instrucciones" class="nav-tag border-l-blue-500">✈️ Instrucciones</a>
+        <a href="#aspectos" class="nav-tag border-l-green-500">📸 Aspectos</a>
+        <a href="#rubrica" class="nav-tag border-l-purple-500">📊 Rúbrica</a>
+    </nav>
 
-        <!-- Encabezado -->
-        <header class="text-center space-y-4 mb-12 relative">
-            <div class="inline-block paper bg-map-yellow px-8 py-4 transform rotate-1 rounded-sm">
-                <div class="tape"></div>
-                <h1 class="title-font text-6xl md:text-8xl text-blue-900 tracking-wider font-bold">Viaje por el Mundo</h1>
-                <h2 class="text-2xl md:text-3xl text-gray-700 mt-2 handwritten">Clase de 1ºC - Valores Éticos</h2>
+    <!-- Contenedor Principal con mucho espacio (py-24) -->
+    <main class="max-w-7xl mx-auto px-4 sm:px-8 py-12 md:py-24 space-y-32">
+
+        <!-- ================= HEADER ================= -->
+        <header id="inicio" class="text-center relative reveal mt-10">
+            <div class="inline-block paper bg-map-yellow px-12 py-8 transform rotate-1 rounded-sm">
+                <div class="tape tape-center tape-blue"></div>
+                <h1 class="title-font text-7xl md:text-9xl text-blue-900 tracking-wider font-bold">Viaje por el Mundo</h1>
+                <h2 class="text-3xl md:text-4xl text-gray-700 mt-4 handwritten font-bold">Clase de 1ºC - Valores Éticos</h2>
+                <p class="mt-4 text-xl font-sans text-gray-600">¡Dejamos atrás los países inventados y saltamos a la realidad!</p>
             </div>
         </header>
 
-        <!-- AVISO URGENTE: PASO 1 (Post-it) -->
-        <section class="flex justify-center mb-12">
-            <div class="paper bg-map-pink p-6 md:p-8 transform -rotate-2 max-w-2xl w-full text-center relative rounded-sm border-2 border-red-200">
+
+        <!-- ================= AVISO URGENTE (PASO 1) ================= -->
+        <section id="urgente" class="flex justify-center reveal">
+            <div class="paper bg-map-pink p-8 md:p-12 transform -rotate-1 max-w-4xl w-full text-center relative rounded-sm border-2 border-red-200">
                 <div class="pin"></div>
-                <h2 class="text-4xl text-red-700 font-bold mb-4 uppercase tracking-wide">⚠️ ¡PASO 1 Y EL MÁS IMPORTANTE! ⚠️</h2>
-                <p class="text-xl md:text-2xl mb-4 font-bold">Antes de empezar a buscar información, debéis hacer esto:</p>
+                <h2 class="text-5xl text-red-700 font-bold mb-6 uppercase tracking-wide">⚠️ ¡PASO 1 Y EL MÁS IMPORTANTE! ⚠️</h2>
+                <p class="text-2xl md:text-3xl mb-8 font-bold text-gray-800">Antes de empezar a buscar información, haced esto:</p>
                 
-                <div class="bg-white bg-opacity-60 p-4 rounded text-left space-y-3 shadow-inner">
-                    <p class="text-lg"><strong>1.</strong> Cread vuestro documento de presentación (puede ser en Canva, Google Slides, etc.).</p>
-                    <p class="text-lg"><strong>2.</strong> <span class="text-red-600 font-bold underline">COMPARTIDLO INMEDIATAMENTE</span> conmigo a este correo para que pueda entrar a verlo en directo:</p>
-                    <p class="text-2xl handwritten font-bold text-center text-blue-800 bg-yellow-200 py-2 rounded-lg break-words select-all">
-                        xlizeagurd@educacion.navarra.es
-                    </p>
-                    <p class="text-lg"><strong>3.</strong> Añadidlo en la sección de la tarea en Classroom.</p>
+                <div class="bg-white bg-opacity-70 p-8 rounded-lg text-left space-y-6 shadow-inner mx-auto max-w-3xl">
+                    <p class="text-xl"><strong>1.</strong> Cread vuestro documento de trabajo (Canva, Presentaciones de Google, etc.).</p>
+                    
+                    <p class="text-xl"><strong>2.</strong> <span class="text-red-600 font-bold underline text-2xl">COMPARTIDLO INMEDIATAMENTE</span> conmigo para que pueda entrar a ver vuestro progreso en directo:</p>
+                    
+                    <div class="text-center my-6">
+                        <span class="text-3xl md:text-4xl handwritten font-bold text-blue-900 bg-yellow-200 px-6 py-3 rounded-xl shadow-sm border border-yellow-400 select-all block sm:inline-block break-words">
+                            xlizeagurd@educacion.navarra.es
+                        </span>
+                    </div>
+
+                    <p class="text-xl"><strong>3.</strong> Añadidlo en la sección de la tarea correspondiente en Classroom.</p>
                 </div>
 
-                <p class="mt-6 text-xl text-red-800 font-bold handwritten bg-white inline-block px-4 py-1 rounded shadow">
-                    🚨 Si no veo que estáis trabajando en el documento hoy, se considerará tarea NO HECHA y afectará a la nota final. 🚨
-                </p>
+                <div class="mt-10 bg-white inline-block p-4 rounded shadow-lg transform rotate-1 border-l-4 border-red-600">
+                    <p class="text-2xl text-red-800 font-bold handwritten">
+                        🚨 Si no me lo compartís hoy para que os vea trabajar, consideraré que NO LO ESTÁIS HACIENDO y afectará a la nota. 🚨
+                    </p>
+                </div>
             </div>
         </section>
 
-        <!-- Instrucciones de la Misión -->
-        <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
-            <section class="paper bg-white p-6 md:p-8 transform rotate-1 rounded-sm">
-                <div class="tape tape-corner"></div>
-                <h2 class="text-4xl text-blue-800 mb-4 border-b-2 border-dashed border-gray-300 pb-2">✈️ La Misión de Hoy</h2>
-                <ul class="space-y-4 text-lg">
-                    <li class="flex items-start">
-                        <span class="mr-2 text-2xl">🌍</span>
-                        <p>El otro día diseñamos nuestro propio país en el minibooklet. Hoy damos un salto a la realidad. <strong>Debéis elegir un país REAL (nada de países inventados)</strong>.</p>
-                    </li>
-                    <li class="flex items-start">
-                        <span class="mr-2 text-2xl">🔍</span>
-                        <p>Se trata de preparar una <strong>presentación</strong> (en el formato que queráis) buscando en internet datos reales sobre ese país.</p>
-                    </li>
-                    <li class="flex items-start">
-                        <span class="mr-2 text-2xl">👥</span>
-                        <p>Podéis trabajar <strong>individualmente o en grupo</strong>, tal como lo hicisteis la vez anterior.</p>
-                    </li>
-                    <li class="flex items-start">
-                        <span class="mr-2 text-2xl">⭐</span>
-                        <p>Recordad: <strong>Este trabajo es para nota.</strong> ¡Esforzaos en el diseño y en la calidad de la información!</p>
-                    </li>
-                </ul>
-            </section>
 
-            <!-- Plazos (Formato Ticket de embarque) -->
-            <section class="paper bg-map-orange p-0 overflow-hidden flex flex-col transform -rotate-1 rounded-lg">
-                <div class="bg-orange-600 text-white text-center py-3">
-                    <h2 class="text-3xl tracking-widest uppercase title-font">Boarding Pass - Fechas</h2>
-                </div>
-                <div class="p-6 md:p-8 flex-grow flex flex-col justify-center space-y-6">
-                    <div class="flex justify-between items-end border-b-2 border-orange-300 pb-2">
-                        <span class="uppercase text-sm font-bold text-orange-800">Fecha Límite (Terminar)</span>
-                        <span class="text-3xl md:text-4xl handwritten font-bold text-gray-800">Miércoles, Día 4</span>
+        <!-- ================= INSTRUCCIONES Y FECHAS ================= -->
+        <section id="instrucciones" class="grid grid-cols-1 lg:grid-cols-2 gap-16 reveal items-center">
+            
+            <!-- Reglas de Oro -->
+            <div class="paper bg-white p-10 transform rotate-1 rounded-sm relative h-full">
+                <div class="tape tape-corner-tl tape-pink"></div>
+                <div class="tape tape-corner-tr tape-pink"></div>
+                <h2 class="text-5xl text-blue-800 mb-8 handwritten font-bold text-center border-b-2 border-dashed border-gray-200 pb-4">📝 Reglas de Oro</h2>
+                
+                <div class="space-y-8">
+                    <div class="flex items-start bg-red-50 p-4 rounded-lg border border-red-100">
+                        <span class="text-4xl mr-4 mt-1">❌</span>
+                        <div>
+                            <h3 class="text-2xl font-bold text-red-800 mb-2">¡Cero textos interminables!</h3>
+                            <p class="text-lg text-gray-700">No quiero párrafos enormes copiados de internet. Busco información veraz contada con <strong>el mínimo texto posible</strong> (palabras clave, esquemas, ideas directas).</p>
+                        </div>
                     </div>
-                    <div class="flex justify-between items-end border-b-2 border-orange-300 pb-2">
-                        <span class="uppercase text-sm font-bold text-orange-800">Presentaciones en Clase</span>
-                        <span class="text-3xl md:text-4xl handwritten font-bold text-gray-800">Jueves, Día 5</span>
+                    
+                    <div class="flex items-start bg-green-50 p-4 rounded-lg border border-green-100">
+                        <span class="text-4xl mr-4 mt-1">🌍</span>
+                        <div>
+                            <h3 class="text-2xl font-bold text-green-800 mb-2">Elegir un País</h3>
+                            <p class="text-lg text-gray-700">Debe ser un país REAL. El otro día elegisteis países, pero si queréis <strong>podéis cambiarlo hoy</strong> y coger uno nuevo. (Individual o en grupo).</p>
+                        </div>
                     </div>
-                    <div class="mt-4 text-center">
-                        <p class="text-lg text-gray-700 italic">"Organizad bien vuestro tiempo en clase hoy para poder llegar a la meta."</p>
-                    </div>
-                </div>
-            </section>
-        </div>
-
-        <!-- Los 6 Aspectos (Polaroids) -->
-        <section class="mt-16">
-            <div class="text-center mb-10">
-                <div class="inline-block paper bg-white px-6 py-2 transform -rotate-2">
-                    <div class="pin"></div>
-                    <h2 class="text-4xl text-green-700">📸 Aspectos a investigar del País</h2>
-                    <p class="text-gray-600 text-lg mt-1">Indicad a rasgos generales la situación real de estos 6 puntos:</p>
                 </div>
             </div>
 
-            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8 md:gap-12 px-4">
+            <!-- Boarding Pass (Fechas) -->
+            <div class="paper bg-map-orange p-0 overflow-hidden flex flex-col transform -rotate-2 rounded-xl shadow-2xl">
+                <div class="bg-orange-600 text-white text-center py-4 relative">
+                    <div class="absolute left-[-10px] top-[50%] transform -translate-y-1/2 w-5 h-5 bg-[#e0f2fe] rounded-full"></div>
+                    <div class="absolute right-[-10px] top-[50%] transform -translate-y-1/2 w-5 h-5 bg-[#e0f2fe] rounded-full"></div>
+                    <h2 class="text-4xl tracking-widest uppercase title-font">Boarding Pass - Planning</h2>
+                </div>
+                
+                <div class="p-10 flex-grow flex flex-col justify-center space-y-8 bg-white bg-opacity-40">
+                    <div class="text-center bg-white p-4 rounded shadow-sm border border-orange-200 transform rotate-1">
+                        <p class="text-2xl font-bold text-orange-900 handwritten">🗣️ ¡NO HAREMOS PRESENTACIONES ORALES!</p>
+                        <p class="text-lg text-gray-700 mt-1">La nota será 100% sobre el documento entregado.</p>
+                    </div>
+
+                    <div class="flex flex-col sm:flex-row justify-between items-baseline border-b-2 border-orange-300 pb-2">
+                        <span class="uppercase text-sm font-bold text-orange-800 mb-2 sm:mb-0">Días de Trabajo:</span>
+                        <span class="text-3xl md:text-4xl handwritten font-bold text-gray-800">Hoy + El Jueves</span>
+                    </div>
+                    
+                    <div class="flex flex-col sm:flex-row justify-between items-baseline border-b-2 border-orange-300 pb-2">
+                        <span class="uppercase text-sm font-bold text-red-600 mb-2 sm:mb-0">Día de Entrega Final:</span>
+                        <span class="text-4xl md:text-5xl handwritten font-bold text-red-600">Jueves, Día 5</span>
+                    </div>
+
+                    <p class="text-xl text-center text-gray-700 italic mt-4">Tenéis 2 clases enteras para que quede un diseño espectacular.</p>
+                </div>
+            </div>
+
+        </section>
+
+
+        <!-- ================= ASPECTOS A INVESTIGAR ================= -->
+        <section id="aspectos" class="reveal pt-10">
+            <div class="text-center mb-16">
+                <div class="inline-block paper bg-white px-10 py-4 transform -rotate-1 shadow-lg">
+                    <div class="pin"></div>
+                    <h2 class="text-5xl text-green-700 handwritten font-bold">📸 Las 6 Paradas del Viaje</h2>
+                    <p class="text-gray-600 text-xl mt-2 font-sans">Indicad a rasgos generales la situación real de estos puntos.</p>
+                </div>
+            </div>
+
+            <!-- Grid muy espaciado -->
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-12 lg:gap-20 px-4 md:px-10">
                 
                 <!-- Política -->
                 <div class="polaroid transform rotate-2">
-                    <img src="https://tirant.com/wp-content/uploads/2022/07/politics-g786cc3032-1920.jpg" alt="Política" onerror="this.src='https://via.placeholder.com/400x300?text=Pol%C3%ADtica'">
-                    <h3 class="text-3xl text-center mt-3 text-blue-800">1. Política</h3>
-                    <p class="text-sm text-center text-gray-500 font-sans mt-1">¿Qué tipo de gobierno tienen? ¿Quién manda?</p>
+                    <img src="https://tirant.com/wp-content/uploads/2022/07/politics-g786cc3032-1920.jpg" alt="Política">
+                    <h3 class="text-4xl text-center mt-4 text-blue-800 handwritten font-bold">1. Política</h3>
+                    <p class="text-base text-center text-gray-600 mt-2 font-sans px-2">¿Qué tipo de gobierno tienen? ¿Quién manda en el país?</p>
                 </div>
 
                 <!-- Educación -->
-                <div class="polaroid transform -rotate-3">
-                    <img src="https://www.datocms-assets.com/20859/1597042818-useducation.png?fit=crop&auto=format%2Ccompress&lossless=true&fm=png&w=400&q=50" alt="Educación" onerror="this.src='https://via.placeholder.com/400x300?text=Educaci%C3%B3n'">
-                    <h3 class="text-3xl text-center mt-3 text-green-700">2. Educación</h3>
-                    <p class="text-sm text-center text-gray-500 font-sans mt-1">¿Cómo es el sistema educativo escolar?</p>
+                <div class="polaroid transform -rotate-3 mt-8 lg:mt-0">
+                    <img src="https://www.datocms-assets.com/20859/1597042818-useducation.png?fit=crop&auto=format%2Ccompress&lossless=true&fm=png&w=400&q=50" alt="Educación">
+                    <h3 class="text-4xl text-center mt-4 text-green-700 handwritten font-bold">2. Educación</h3>
+                    <p class="text-base text-center text-gray-600 mt-2 font-sans px-2">¿Cómo funciona su sistema educativo escolar?</p>
                 </div>
 
                 <!-- Sistema Penal -->
                 <div class="polaroid transform rotate-1">
-                    <img src="https://agendaestadodederecho.com/wp-content/uploads/2023/08/31-Muertes-en-prisiones-y-el-Informe-del-Relator-sobre-ejecuciones-extrajudiciales-sumarias-o-arbitrarias-de-Naciones-Unidas-y-su-importancia-para-Lat.jpg.webp" alt="Sistema Penal" onerror="this.src='https://via.placeholder.com/400x300?text=Sistema+Penal'">
-                    <h3 class="text-3xl text-center mt-3 text-gray-800">3. Sistema Penal</h3>
-                    <p class="text-sm text-center text-gray-500 font-sans mt-1">Leyes, prisiones, justicia.</p>
+                    <img src="https://agendaestadodederecho.com/wp-content/uploads/2023/08/31-Muertes-en-prisiones-y-el-Informe-del-Relator-sobre-ejecuciones-extrajudiciales-sumarias-o-arbitrarias-de-Naciones-Unidas-y-su-importancia-para-Lat.jpg.webp" alt="Sistema Penal">
+                    <h3 class="text-4xl text-center mt-4 text-gray-800 handwritten font-bold">3. Sistema Penal</h3>
+                    <p class="text-base text-center text-gray-600 mt-2 font-sans px-2">Las leyes, las prisiones y cómo funciona su justicia.</p>
                 </div>
 
                 <!-- Sistema Legislativo -->
-                <div class="polaroid transform -rotate-1">
-                    <img src="https://img.freepik.com/free-vector/flat-lawyers-day-background_23-2149216502.jpg?semt=ais_user_personalization&w=740&q=80" alt="Sistema Legislativo" onerror="this.src='https://via.placeholder.com/400x300?text=Sistema+Legislativo'">
-                    <h3 class="text-3xl text-center mt-3 text-purple-800">4. S. Legislativo</h3>
-                    <p class="text-sm text-center text-gray-500 font-sans mt-1">¿Quién y cómo se hacen las leyes?</p>
+                <div class="polaroid transform -rotate-2">
+                    <img src="https://img.freepik.com/free-vector/flat-lawyers-day-background_23-2149216502.jpg?semt=ais_user_personalization&w=740&q=80" alt="Sistema Legislativo">
+                    <h3 class="text-4xl text-center mt-4 text-purple-800 handwritten font-bold">4. S. Legislativo</h3>
+                    <p class="text-base text-center text-gray-600 mt-2 font-sans px-2">¿Quiénes y cómo se aprueban las leyes en el país?</p>
                 </div>
 
                 <!-- Salud -->
-                <div class="polaroid transform rotate-3">
-                    <img src="https://centromedicoabc.com/wp-content/uploads/2023/04/sistema-salud.jpg" alt="Salud" onerror="this.src='https://via.placeholder.com/400x300?text=Salud'">
-                    <h3 class="text-3xl text-center mt-3 text-red-600">5. Salud</h3>
-                    <p class="text-sm text-center text-gray-500 font-sans mt-1">Sanidad, hospitales, esperanza de vida.</p>
+                <div class="polaroid transform rotate-3 mt-8 lg:mt-0">
+                    <img src="https://centromedicoabc.com/wp-content/uploads/2023/04/sistema-salud.jpg" alt="Salud">
+                    <h3 class="text-4xl text-center mt-4 text-red-600 handwritten font-bold">5. Salud</h3>
+                    <p class="text-base text-center text-gray-600 mt-2 font-sans px-2">Sanidad, hospitales, esperanza de vida de sus habitantes.</p>
                 </div>
 
                 <!-- Economía -->
-                <div class="polaroid transform -rotate-2">
-                    <img src="https://cdn.prod.website-files.com/60aec0444be46a4ded9aecb0/61ba0dfd76470c04a76a282f_pexels-photo-210574.jpeg" alt="Economía" onerror="this.src='https://via.placeholder.com/400x300?text=Econom%C3%ADa'">
-                    <h3 class="text-3xl text-center mt-3 text-yellow-700">6. Economía</h3>
-                    <p class="text-sm text-center text-gray-500 font-sans mt-1">Riqueza, moneda, principales trabajos.</p>
+                <div class="polaroid transform -rotate-1">
+                    <img src="https://cdn.prod.website-files.com/60aec0444be46a4ded9aecb0/61ba0dfd76470c04a76a282f_pexels-photo-210574.jpeg" alt="Economía">
+                    <h3 class="text-4xl text-center mt-4 text-yellow-700 handwritten font-bold">6. Economía</h3>
+                    <p class="text-base text-center text-gray-600 mt-2 font-sans px-2">Su nivel de riqueza, la moneda y los principales trabajos.</p>
                 </div>
 
             </div>
         </section>
 
-        <!-- Footer motivacional -->
-        <footer class="text-center mt-16 mb-8">
-            <div class="inline-block paper bg-map-green px-8 py-4 transform rotate-1 rounded-full border-4 border-dashed border-green-400">
-                <p class="text-3xl handwritten text-green-900">¡A trabajar! Buen viaje de investigación 🚀</p>
+
+        <!-- ================= RÚBRICA DE EVALUACIÓN ================= -->
+        <section id="rubrica" class="reveal pb-20 pt-10">
+            <div class="notebook-paper p-8 md:p-14 transform -rotate-1 rounded-sm max-w-6xl mx-auto border-l-2 border-r-2 border-gray-200">
+                <div class="tape tape-center"></div>
+                
+                <!-- Titulo de cuaderno marginado con padding top para alinear con las rayas -->
+                <h2 class="text-6xl text-blue-900 mb-10 handwritten font-bold pt-8">🎯 Rúbrica de Evaluación</h2>
+                
+                <div class="overflow-x-auto pb-4">
+                    <table class="w-full text-left border-collapse border-4 border-gray-400 bg-white bg-opacity-80">
+                        <thead>
+                            <tr class="bg-gray-100">
+                                <th class="p-5 border-2 border-gray-300 text-2xl handwritten font-bold text-gray-800 w-1/4">Criterios</th>
+                                <th class="p-5 border-2 border-gray-300 text-center bg-green-50 text-green-800 font-bold text-lg">🌟 Excelente (4)</th>
+                                <th class="p-5 border-2 border-gray-300 text-center bg-blue-50 text-blue-800 font-bold text-lg">👍 Bueno (3)</th>
+                                <th class="p-5 border-2 border-gray-300 text-center bg-yellow-50 text-yellow-800 font-bold text-lg">⚠️ Suficiente (2)</th>
+                                <th class="p-5 border-2 border-gray-300 text-center bg-red-50 text-red-800 font-bold text-lg">❌ Insuficiente (1)</th>
+                            </tr>
+                        </thead>
+                        <tbody class="font-sans">
+                            <tr>
+                                <td class="p-5 border-2 border-gray-300 font-bold text-lg bg-gray-50 text-blue-900">1. Síntesis (Cero "Copia-Pega")</td>
+                                <td class="p-5 border-2 border-gray-300 text-base">Texto <strong>mínimo</strong> y directo. Usa imágenes y palabras clave. Capta la idea sin aburrir.</td>
+                                <td class="p-5 border-2 border-gray-300 text-base">Texto breve, se entiende bien, pero podría haberse resumido algo más.</td>
+                                <td class="p-5 border-2 border-gray-300 text-base">Demasiado texto. Párrafos largos con evidencias de "copiar y pegar".</td>
+                                <td class="p-5 border-2 border-gray-300 text-base">Textos interminables. No se ha resumido nada o es incomprensible.</td>
+                            </tr>
+                            <tr>
+                                <td class="p-5 border-2 border-gray-300 font-bold text-lg bg-gray-50 text-blue-900">2. Contenido (Información Real)</td>
+                                <td class="p-5 border-2 border-gray-300 text-base">Información <strong>100% veraz</strong>. Cubre de forma excelente los 6 aspectos obligatorios del país.</td>
+                                <td class="p-5 border-2 border-gray-300 text-base">Información real y correcta. Cubre al menos 5 de los 6 aspectos.</td>
+                                <td class="p-5 border-2 border-gray-300 text-base">Faltan varios aspectos. Algunos datos son confusos o erróneos.</td>
+                                <td class="p-5 border-2 border-gray-300 text-base">Faltan casi todos los puntos o han inventado la información.</td>
+                            </tr>
+                            <tr>
+                                <td class="p-5 border-2 border-gray-300 font-bold text-lg bg-gray-50 text-blue-900">3. Diseño Visual y Presentación</td>
+                                <td class="p-5 border-2 border-gray-300 text-base">Diseño <strong>muy atractivo y ordenado</strong>. Ayuda a entender visualmente el país.</td>
+                                <td class="p-5 border-2 border-gray-300 text-base">Buen diseño general. Está ordenado aunque es algo básico o simple.</td>
+                                <td class="p-5 border-2 border-gray-300 text-base">Diseño descuidado que dificulta la lectura o encontrar los datos.</td>
+                                <td class="p-5 border-2 border-gray-300 text-base">Sin diseño. Trabajo hecho a última hora sin cuidado estético.</td>
+                            </tr>
+                            <tr>
+                                <td class="p-5 border-2 border-gray-300 font-bold text-lg bg-gray-50 text-blue-900">4. Instrucciones y Entrega</td>
+                                <td class="p-5 border-2 border-gray-300 text-base">Compartió el link <strong>hoy mismo</strong> (Paso 1) y entregó el trabajo final el Jueves 5.</td>
+                                <td colspan="2" class="p-5 border-2 border-gray-300 text-base text-center bg-gray-100 text-gray-500 italic">No hay notas intermedias para este apartado. O se cumple, o no se cumple.</td>
+                                <td class="p-5 border-2 border-gray-300 text-base text-red-700 font-semibold">No compartió el link hoy o no entregó el trabajo en la fecha fijada (salvo falta por enfermedad).</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
             </div>
-        </footer>
+        </section>
 
-    </div>
+    </main>
 
+    <!-- Script de Animaciones al hacer Scroll -->
+    <script>
+        document.addEventListener("DOMContentLoaded", function() {
+            // Función para revelar elementos al hacer scroll
+            const reveals = document.querySelectorAll(".reveal");
+
+            const revealOnScroll = () => {
+                const windowHeight = window.innerHeight;
+                const elementVisible = 100;
+
+                reveals.forEach((reveal) => {
+                    const elementTop = reveal.getBoundingClientRect().top;
+                    if (elementTop < windowHeight - elementVisible) {
+                        reveal.classList.add("active");
+                    }
+                });
+            };
+
+            // Ejecutar al cargar y al hacer scroll
+            window.addEventListener("scroll", revealOnScroll);
+            revealOnScroll(); // Trigger inicial
+        });
+    </script>
 </body>
 </html>
+```
